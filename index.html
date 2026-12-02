@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>حكايتنا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdf3f6;--surface:#fff;--ink:#3a1f2d;--soft:#8a6475;--rose:#c9577a;--rose2:#f2b6c6;--gold:#b8894f;--line:#efd3dc;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f1020;--surface:#2c1830;--ink:#fbe8ef;--soft:#c3a0b1;--rose:#ee8fae;--rose2:#6b3350;--gold:#e0b985;--line:#472a4b}}
+:root[data-theme="dark"]{--bg:#1f1020;--surface:#2c1830;--ink:#fbe8ef;--soft:#c3a0b1;--rose:#ee8fae;--rose2:#6b3350;--gold:#e0b985;--line:#472a4b}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,"Segoe UI",Tahoma,sans-serif;line-height:1.8;font-size:17px}
+h1,h2,h3{font-family:"Aref Ruqaa","Amiri","Traditional Arabic",serif;font-weight:700;margin:0;line-height:1.4}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:18px;overflow-x:auto;padding:10px 20px;white-space:nowrap}
+nav a{color:var(--soft);text-decoration:none;font-weight:500}
+nav a:hover,nav a:focus-visible{color:var(--rose)}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.hero{text-align:center;padding:64px 0 48px;background:radial-gradient(ellipse at 50% 0,var(--rose2),transparent 65%)}
+.names{font-family:"Aref Ruqaa",serif;font-size:clamp(2rem,7vw,3.4rem);color:var(--rose)}
+.names input{font:inherit;color:inherit;background:none;border:0;border-bottom:1px dashed var(--line);width:5.5em;text-align:center}
+.count{font-family:"Aref Ruqaa",serif;font-size:clamp(5rem,26vw,10rem);line-height:1;color:var(--ink);margin:10px 0 0}
+.count-l{font-size:1.3rem;color:var(--soft)}
+.since{margin-top:14px;color:var(--soft);font-size:.95rem}
+.since input{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+section{padding:44px 0;border-top:1px solid var(--line)}
+section>.wrap>h2{font-size:2rem;color:var(--rose);margin-bottom:6px}
+.sub{color:var(--soft);margin:0 0 22px}
+form.row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+textarea{flex:1 1 100%;min-height:80px;resize:vertical}
+button,.btn{font:inherit;font-weight:700;background:var(--rose);color:#fff;border:0;border-radius:10px;padding:9px 20px;cursor:pointer}
+.ghost{background:none;color:var(--soft);border:1px solid var(--line);font-weight:500}
+.days{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.day{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.day.today{border-color:var(--rose);box-shadow:0 0 0 3px var(--rose2)}
+.day b{font-size:1.1rem}
+.day small{display:block;color:var(--soft)}
+.when{margin-inline-start:auto;text-align:center;font-family:"Aref Ruqaa",serif;color:var(--gold);font-size:1.5rem;line-height:1.2}
+.when small{font-family:Tajawal,sans-serif;font-size:.8rem}
+.x{background:none;color:var(--soft);padding:2px 8px;font-size:1.2rem}
+.tl{position:relative;margin:0;padding:0 28px 0 0;list-style:none;border-right:2px solid var(--rose2)}
+.tl li{position:relative;margin-bottom:26px}
+.tl li::before{content:"";position:absolute;right:-37px;top:9px;width:14px;height:14px;border-radius:50%;background:var(--rose);border:3px solid var(--bg)}
+.tl time{color:var(--gold);font-weight:700}
+.tl h3{font-size:1.3rem}
+.tl p{margin:2px 0 0;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.grid figure{margin:0;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;color:var(--soft);text-align:center;padding:10px}
+.grid img{width:100%;height:100%;object-fit:cover;display:block}
+.notes{display:grid;gap:14px}
+.note{background:var(--surface);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:14px 18px;max-width:92%}
+.note.b{margin-inline-start:auto;border-radius:16px 16px 4px 16px;background:var(--rose2)}
+.note small{display:block;color:var(--soft);margin-top:4px}
+footer{padding:40px 0 60px;text-align:center;color:var(--soft);border-top:1px solid var(--line)}
+.empty{color:var(--soft)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a href="#top">حكايتنا</a><a href="#days">أيامنا المهمة</a><a href="#timeline">رحلتنا</a><a href="#photos">صورنا</a><a href="#notes">رسايلنا</a><a href="/logout">خروج</a></div></nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="names"><input id="n1" value="أنا" aria-label="اسمك"> و <input id="n2" value="حبيبتي" aria-label="اسمها"></div>
+    <div class="count" id="count">٠</div>
+    <div class="count-l">يوم من الحب</div>
+    <div class="since" id="detail"></div>
+    <div class="since">بدأت حكايتنا يوم <input type="date" id="start" aria-label="تاريخ البداية"></div>
+  </div>
+</header>
+
+<section id="days"><div class="wrap">
+  <h2>أيامنا المهمة</h2>
+  <p class="sub">ميلادك وميلادها وذكرياتنا، وحتى الأيام اللي اتخانقنا فيها وعدّت. كل يوم بيتعد له تنازلي.</p>
+  <form class="row" id="dayForm">
+    <input id="dName" placeholder="اسم اليوم" required>
+    <input id="dDate" type="date" required aria-label="تاريخ اليوم">
+    <select id="dType" aria-label="نوع اليوم"><option>🎂 ميلاد</option><option>💍 ذكرى</option><option>🌧️ خناقة وصلّحنا</option><option>✨ أخرى</option></select>
+    <button>أضف اليوم</button>
+    <button type="button" class="ghost" id="testBtn">جرّب إشعار تليجرام</button>
+  </form>
+  <ul class="days" id="dayList"></ul>
+</div></section>
+
+<section id="timeline"><div class="wrap">
+  <h2>رحلتنا</h2>
+  <p class="sub">أهم لحظاتنا بالترتيب.</p>
+  <form class="row" id="tlForm">
+    <input id="tDate" type="date" required aria-label="تاريخ اللحظة">
+    <input id="tTitle" placeholder="عنوان اللحظة" required style="flex:1">
+    <input id="tText" placeholder="كلمتين عنها" style="flex:2">
+    <button>أضف للرحلة</button>
+  </form>
+  <ol class="tl" id="tlList"></ol>
+</div></section>
+
+<section id="photos"><div class="wrap">
+  <h2>صورنا</h2>
+  <p class="sub">اختار صور من موبايلك لتظهر هنا.</p>
+  <form class="row" onsubmit="return false"><label class="btn">اختار صور<input type="file" id="pics" accept="image/*" multiple hidden></label></form>
+  <div class="grid" id="grid"><figure>صورتكم الأولى تتحط هنا 💗</figure></div>
+</div></section>
+
+<section id="notes"><div class="wrap">
+  <h2>رسايلنا</h2>
+  <p class="sub">اكتب لها كلام حلو، وهي ترد عليك.</p>
+  <form class="row" id="noteForm">
+    <textarea id="noteText" placeholder="اكتب رسالتك…" required></textarea>
+    <button>ابعت الرسالة</button>
+  </form>
+  <div class="notes" id="noteList"></div>
+</div></section>
+
+<footer>مبنية بحب، وبتكبر معانا كل يوم 💕</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const ME={{ me|tojson }};
+const nf=new Intl.NumberFormat('ar-EG');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const today0=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fmt=d=>d.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});
+let S={settings:{},days:[],tl:[],notes:[],photos:[]};
+async function api(url,opt){const r=await fetch(url,opt);if(r.status===401){location='/login';return null}return r.json()}
+const send=(url,method,data)=>api(url,{method,headers:{'Content-Type':'application/json'},body:data?JSON.stringify(data):undefined});
+async function load(first){const s=await api('/api/state');if(!s)return;S=s;if(first){$('n1').value=s.settings.n1;$('n2').value=s.settings.n2;$('start').value=s.settings.start}render()}
+
+function counter(){
+  const s=S.settings.start;
+  if(!s){$('count').textContent='٠';$('detail').textContent='اختار تاريخ بداية حكايتكم لتبدأ العدّاد';return}
+  const a=parse(s),t=today0();
+  const days=Math.max(0,Math.round((t-a)/864e5));
+  let y=t.getFullYear()-a.getFullYear(),m=t.getMonth()-a.getMonth();
+  if(t.getDate()<a.getDate())m--;
+  if(m<0){y--;m+=12}
+  $('count').textContent=nf.format(days);
+  $('detail').textContent=days?`يعني ${y?nf.format(y)+' سنة و':''}${nf.format(m)} شهر تقريبًا`:'';
+}
+function next(dstr){
+  const o=parse(dstr),t=today0();
+  let n=new Date(t.getFullYear(),o.getMonth(),o.getDate());
+  if(n<t)n=new Date(t.getFullYear()+1,o.getMonth(),o.getDate());
+  return {left:Math.round((n-t)/864e5),years:n.getFullYear()-o.getFullYear()};
+}
+function render(){
+  counter();
+  const list=S.days.map(x=>({...x,nx:next(x.date)})).sort((a,b)=>a.nx.left-b.nx.left);
+  $('dayList').innerHTML=list.length?list.map(x=>`<li class="day${x.nx.left===0?' today':''}">
+    <div><b>${esc((x.type||'✨').split(' ')[0])} ${esc(x.name)}</b><small>${fmt(parse(x.date))}${x.nx.years>0?' · السنة '+nf.format(x.nx.years):''}</small></div>
+    <div class="when">${x.nx.left===0?'النهاردة 💗':nf.format(x.nx.left)+'<small> يوم</small>'}</div>
+    <button class="x" data-i="${x.id}" aria-label="احذف ${esc(x.name)}">×</button></li>`).join(''):'<li class="empty">أضف أول يوم مهم 💗</li>';
+  $('tlList').innerHTML=S.tl.length?S.tl.map(x=>`<li><time>${fmt(parse(x.date))}</time><h3>${esc(x.title)}</h3>${x.text?`<p>${esc(x.text)}</p>`:''}</li>`).join(''):'<li class="empty">أول لحظة في حكايتكم تتكتب هنا ✨</li>';
+  $('grid').innerHTML=S.photos.length?S.photos.map(f=>`<figure><img src="/uploads/${esc(f)}" alt="صورة من ذكرياتنا" loading="lazy"></figure>`).join(''):'<figure>صورتكم الأولى تتحط هنا 💗</figure>';
+  $('noteList').innerHTML=S.notes.length?S.notes.map(n=>`<div class="note ${n.user===ME?'a':'b'}">${esc(n.text).replace(/\n/g,'<br>')}<small>${esc(n.user)} · ${fmt(new Date(n.at))}</small></div>`).join(''):'<div class="empty">أول رسالة حب تتكتب هنا 💌</div>';
+}
+const saveSet=o=>send('/api/settings','POST',o);
+$('n1').onchange=e=>saveSet({n1:e.target.value});
+$('n2').onchange=e=>saveSet({n2:e.target.value});
+$('start').onchange=async e=>{await saveSet({start:e.target.value});load()};
+$('dayForm').onsubmit=async e=>{e.preventDefault();
+  await send('/api/days','POST',{name:$('dName').value,date:$('dDate').value,type:$('dType').value});e.target.reset();load()};
+$('dayList').onclick=async e=>{const b=e.target.closest('.x');if(!b)return;await send('/api/days/'+b.dataset.i,'DELETE');load()};
+$('tlForm').onsubmit=async e=>{e.preventDefault();
+  await send('/api/tl','POST',{date:$('tDate').value,title:$('tTitle').value,text:$('tText').value});e.target.reset();load()};
+$('noteForm').onsubmit=async e=>{e.preventDefault();
+  await send('/api/notes','POST',{text:$('noteText').value});$('noteText').value='';load()};
+$('pics').onchange=async e=>{
+  const fd=new FormData();[...e.target.files].forEach(f=>fd.append('photos',f));
+  await fetch('/api/photos',{method:'POST',body:fd});e.target.value='';load()};
+$('testBtn').onclick=async()=>{const r=await send('/api/test-notify','POST');alert(r&&r.ok?'اتبعتت على تليجرام ✅':(r&&r.error)||'فشل الإرسال')};
+load(true);
+</script>
+</body>
+</html>
